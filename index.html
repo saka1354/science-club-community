@@ -1,34 +1,63 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Science Club Community</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#263650;--text:#edf3ff;--muted:#9eacc2;--accent:#6ea8fe}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,sans-serif}
-header{padding:20px max(18px,calc((100% - 1080px)/2));border-bottom:1px solid var(--line);background:#0e192b}
-h1{font-size:21px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px}
-nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px max(18px,calc((100% - 1080px)/2));border-bottom:1px solid var(--line);background:#0e192b}
-nav a{color:var(--muted);text-decoration:none;padding:8px 13px;border:1px solid transparent;border-radius:9px}
-nav a:hover,nav a:focus{color:var(--text);background:var(--panel);border-color:var(--line)}
-nav a.auth{color:#fff;background:#2459a6;border-color:#3978d5}
-main{max-width:1080px;margin:28px auto;padding:0 18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
-h2{margin-top:0;font-size:19px}p{color:var(--muted)}
-</style>
-</head>
+:root{--bg:#0a1020;--panel:#121c30;--panel2:#182640;--line:#2a3a55;--txt:#edf3ff;--muted:#9eacc2;--blue:#6ea8fe;--blue2:#2459a6;--red:#e87979;--green:#69c69b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.6 system-ui,-apple-system,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:9px 13px;border-radius:9px}button.primary{background:var(--blue2);border-color:#3978d5}button.danger{color:#ffaaaa}button:disabled{opacity:.5;cursor:not-allowed}header{padding:18px max(18px,calc((100% - 1120px)/2));border-bottom:1px solid var(--line);background:#0e192b;display:flex;justify-content:space-between;align-items:center;gap:16px}h1{font-size:20px;margin:0}h2{font-size:20px;margin:0 0 14px}h3{font-size:16px;margin:0 0 8px}.muted,.sub{color:var(--muted)}.sub{font-size:12px}nav{display:flex;gap:7px;flex-wrap:wrap;padding:11px max(18px,calc((100% - 1120px)/2));border-bottom:1px solid var(--line);background:#0e192b}nav button{background:transparent;border-color:transparent;color:var(--muted)}nav button.active,nav button:hover{background:var(--panel2);border-color:var(--line);color:var(--txt)}nav a{color:#fff;background:var(--blue2);text-decoration:none;padding:9px 12px;border-radius:9px;font-size:14px}main{max-width:1120px;margin:26px auto;padding:0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}.stat{font-size:26px;font-weight:700}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{display:flex;justify-content:space-between;gap:10px;align-items:center}.field{display:grid;gap:5px;margin:10px 0}input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#0c1628;color:var(--txt)}textarea{min-height:90px;resize:vertical}.item{padding:13px 0;border-top:1px solid var(--line)}.item:first-child{border-top:0}.pill{font-size:12px;color:#c7d9ff;background:#20395f;padding:3px 8px;border-radius:20px}.empty{padding:22px;text-align:center;color:var(--muted)}.hidden{display:none!important}.small{font-size:12px}.notice{background:#172c29;border:1px solid #2c6551;color:#b9f0d6;border-radius:10px;padding:10px 12px;margin:12px 0}.warning{background:#332919;border:1px solid #765a2b;color:#f7d99a;border-radius:10px;padding:10px 12px;margin:12px 0}.actions{display:flex;gap:7px;flex-wrap:wrap}.badge{font-size:11px;color:var(--muted)}.auth{color:#fff}.modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:18px;z-index:5}.modalbox{width:min(480px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#263b5d;border:1px solid #5274a5;padding:10px 16px;border-radius:10px;z-index:8}footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 16px}@media(max-width:600px){header{align-items:flex-start;flex-direction:column}nav{gap:4px}nav button{padding:7px 9px}main{margin-top:18px}}
+</style></head>
 <body>
-<header><h1>Science Club Community</h1><div class="sub">みんなのコミュニティ</div></header>
-<nav aria-label="メインメニュー">
-<a href="#home">ホーム</a>
-<a href="#board">掲示板</a>
-<a href="#chat">チャット</a>
-<a href="#friends">友達</a>
-<a href="#groups">グループ</a>
-<a href="#calendar">カレンダー</a>
-<a href="#settings">設定</a>
-<a class="auth" href="https://authenticator-site-om1g.netlify.app" target="_blank" rel="noopener noreferrer">認証アプリ ↗</a>
-</nav>
-<main><section class="card"><h2>ホーム</h2><p>Science Club Communityへようこそ！上のメニューから各ページへ移動できます。</p><p>「認証アプリ」を押すと、指定された認証サイトが新しいタブで開きます。</p></section></main>
-</body>
-</html>
+<header><div><h1>🔬 Science Club Community</h1><div class="sub">みんなのコミュニティ</div></div><div class="row"><span id="who" class="muted small">ゲスト</span><button id="accountBtn" class="primary">ログイン / 新規登録</button></div></header>
+<nav id="nav"><button data-page="home" class="active">ホーム</button><button data-page="board">掲示板</button><button data-page="chat">チャット</button><button data-page="friends">友達</button><button data-page="groups">グループ</button><button data-page="calendar">カレンダー</button><button data-page="settings">設定</button><button data-page="admin">管理者</button><a href="https://authenticator-site-om1g.netlify.app" target="_blank" rel="noopener noreferrer">認証アプリ ↗</a></nav>
+<main>
+<section id="page-home" class="page"><div class="card"><h2>ようこそ、Science Club Communityへ！</h2><p class="muted">科学が好きな人たちのコミュニティ。掲示板やチャットで交流しよう。</p><div class="row"><button class="primary" data-go="board">掲示板を見る</button><button data-go="groups">グループを見る</button></div></div><div class="grid"><div class="card"><div class="muted">投稿数</div><div class="stat" id="statPosts">0</div></div><div class="card"><div class="muted">友達</div><div class="stat" id="statFriends">0</div></div><div class="card"><div class="muted">グループ</div><div class="stat" id="statGroups">0</div></div></div><div class="card"><h2>最近の投稿</h2><div id="recent"></div></div></section>
+<section id="page-board" class="page hidden"><div class="between"><h2>掲示板</h2><button class="primary" id="newPost">＋ 投稿する</button></div><div class="card"><div class="field"><input id="postSearch" placeholder="投稿を検索"></div><div id="posts"></div></div></section>
+<section id="page-chat" class="page hidden"><h2>チャット</h2><div class="card"><div id="messages"></div><div class="field"><textarea id="chatText" placeholder="メッセージを書く（ログインが必要）"></textarea></div><div class="row"><button class="primary" id="sendChat">送信</button><span class="small muted">この端末内のデモチャットです</span></div></div></section>
+<section id="page-friends" class="page hidden"><h2>友達</h2><div class="card"><h3>友達を追加</h3><div class="row"><input id="friendName" placeholder="ユーザー名"><button class="primary" id="addFriend">追加</button></div></div><div class="card"><h3>友達リスト</h3><div id="friendsList"></div></div></section>
+<section id="page-groups" class="page hidden"><div class="between"><h2>グループ</h2><button class="primary" id="newGroup">＋ グループ作成</button></div><div id="groupsList" class="grid"></div></section>
+<section id="page-calendar" class="page hidden"><div class="between"><h2>カレンダー・予定</h2><button class="primary" id="newEvent">＋ 予定を追加</button></div><div class="card"><div id="events"></div></div></section>
+<section id="page-settings" class="page hidden"><h2>設定</h2><div class="card"><h3>プロフィール</h3><div class="field"><label>表示名</label><input id="displayName"></div><div class="field"><label>自己紹介</label><textarea id="bio"></textarea></div><button class="primary" id="saveSettings">保存</button><div class="item"><button id="logout">ログアウト</button></div></div><div class="warning">現在は試作版です。アカウント情報や投稿はこのブラウザ内に保存され、他の端末やユーザーとは共有されません。</div></section>
+<section id="page-admin" class="page hidden"><h2>管理者画面</h2><div class="warning">管理者画面の見本です。現在はブラウザ内だけの試作で、管理者認証や他ユーザーの管理はまだ有効ではありません。公開運用前にサーバー側の権限保護が必要です。</div><div class="grid"><div class="card"><h3>コンテンツ管理</h3><p class="muted">この端末の投稿・グループ・予定を確認できます。</p><div id="adminStats"></div></div><div class="card"><h3>データ管理</h3><p class="muted">試作データを初期状態に戻します。</p><button class="danger" id="resetData">デモデータをリセット</button></div></div><div class="card"><h3>投稿一覧</h3><div id="adminPosts"></div></div></section>
+</main><footer>Science Club Community · 試作版</footer>
+<div id="modal" class="modal hidden"><div class="modalbox"><div class="between"><h2 id="modalTitle">作成</h2><button id="closeModal">閉じる</button></div><div id="modalBody"></div></div></div><div id="toast" class="toast hidden"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const KEY='scc_demo_v2';
+const initial={user:null,posts:[{id:1,title:'Science Club Communityへようこそ！',body:'科学について自由に話そう。自己紹介や質問も歓迎です。',author:'管理人',date:new Date().toLocaleString('ja-JP')}],messages:[],friends:[],groups:[{id:1,name:'科学雑談',desc:'科学について気軽に話すグループ',members:1}],events:[],bio:''};
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||structuredClone(initial)}catch{data=structuredClone(initial)}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function toast(t){$('#toast').textContent=t;$('#toast').classList.remove('hidden');setTimeout(()=>$('#toast').classList.add('hidden'),2200)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function needLogin(){if(!data.user){toast('先にログインしてください');account();return false}return true}
+function go(p){$$('.page').forEach(x=>x.classList.add('hidden'));$('#page-'+p).classList.remove('hidden');$$('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
+$('#nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
+$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+function openModal(title,html,fn){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=html;$('#modal').classList.remove('hidden');fn?.()}
+function closeModal(){$('#modal').classList.add('hidden')}$('#closeModal').onclick=closeModal;
+function account(){openModal(data.user?'アカウント':'ログイン / 新規登録',data.user?'<p>ログイン中: '+esc(data.user)+'</p><button id="modalLogout">ログアウト</button>':'<div class="field"><label>ユーザー名</label><input id="loginName" maxlength="24" placeholder="ユーザー名"></div><p class="small muted">試作版のため、パスワード認証はまだ実装されていません。</p><button class="primary" id="loginGo">この名前で利用する</button>',()=>{let b=$('#loginGo');if(b)b.onclick=()=>{let n=$('#loginName').value.trim();if(!n)return toast('ユーザー名を入力してください');data.user=n;save();closeModal();toast('ようこそ！')};let l=$('#modalLogout');if(l)l.onclick=()=>{data.user=null;save();closeModal()}})}
+$('#accountBtn').onclick=account;
+function render(){ $('#who').textContent=data.user||'ゲスト';$('#accountBtn').textContent=data.user?'アカウント':'ログイン / 新規登録';$('#statPosts').textContent=data.posts.length;$('#statFriends').textContent=data.friends.length;$('#statGroups').textContent=data.groups.length;
+const postHtml=(p,admin=false)=>'<div class="item"><div class="between"><strong>'+esc(p.title)+'</strong><span class="badge">'+esc(p.date||'')+'</span></div><p>'+esc(p.body).replace(/\n/g,'<br>')+'</p><div class="between"><span class="small muted">投稿者: '+esc(p.author)+'</span>'+(admin?'<button class="danger small" data-delpost="'+p.id+'">削除</button>':'')+'</div></div>';
+$('#posts').innerHTML=data.posts.length?data.posts.map(p=>postHtml(p)).join(''):'<div class="empty">投稿はまだありません</div>';
+$('#recent').innerHTML=data.posts.slice(-3).reverse().map(p=>postHtml(p)).join('')||'<div class="empty">まだ投稿がありません</div>';
+$('#messages').innerHTML=data.messages.map(m=>'<div class="item"><strong>'+esc(m.author)+'</strong><span class="badge"> · '+esc(m.date)+'</span><p>'+esc(m.body)+'</p></div>').join('')||'<div class="empty">メッセージはまだありません</div>';
+$('#friendsList').innerHTML=data.friends.map((f,i)=>'<div class="item between"><strong>'+esc(f)+'</strong><button class="danger" data-delfriend="'+i+'">削除</button></div>').join('')||'<div class="empty">友達はまだいません</div>';
+$('#groupsList').innerHTML=data.groups.map(g=>'<div class="card"><h3>'+esc(g.name)+'</h3><p class="muted">'+esc(g.desc)+'</p><span class="pill">メンバー '+g.members+' 人</span></div>').join('')||'<div class="empty">グループはまだありません</div>';
+$('#events').innerHTML=data.events.slice().sort((a,b)=>a.date.localeCompare(b.date)).map((v,i)=>'<div class="item between"><div><strong>'+esc(v.title)+'</strong><div class="small muted">'+esc(v.date)+' · '+esc(v.desc)+'</div></div><button class="danger" data-delevent="'+i+'">削除</button></div>').join('')||'<div class="empty">予定はまだありません</div>';
+$('#displayName').value=data.user||'';$('#bio').value=data.bio||'';
+$('#adminStats').innerHTML='投稿 '+data.posts.length+' 件 / グループ '+data.groups.length+' 件 / 予定 '+data.events.length+' 件';
+$('#adminPosts').innerHTML=data.posts.map(p=>postHtml(p,true)).join('')||'<div class="empty">投稿はありません</div>';
+}
+$('#newPost').onclick=()=>{if(!needLogin())return;openModal('新しい投稿','<div class="field"><label>タイトル</label><input id="pt" maxlength="80"></div><div class="field"><label>本文</label><textarea id="pb" maxlength="3000"></textarea></div><button class="primary" id="postSave">投稿する</button>',()=>$('#postSave').onclick=()=>{let t=$('#pt').value.trim(),b=$('#pb').value.trim();if(!t||!b)return toast('タイトルと本文を入力してください');data.posts.push({id:Date.now(),title:t,body:b,author:data.user,date:new Date().toLocaleString('ja-JP')});save();closeModal();toast('投稿しました')})};
+$('#postSearch').oninput=()=>{$$('.unused')};$('#postSearch').addEventListener('input',()=>{let q=$('#postSearch').value.toLowerCase();$$('#posts .item').forEach((el,i)=>el.classList.toggle('hidden',!((data.posts[i]?.title+data.posts[i]?.body).toLowerCase().includes(q))))};
+$('#sendChat').onclick=()=>{if(!needLogin())return;let b=$('#chatText').value.trim();if(!b)return;data.messages.push({author:data.user,body:b,date:new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})});$('#chatText').value='';save()};
+$('#addFriend').onclick=()=>{if(!needLogin())return;let n=$('#friendName').value.trim();if(!n||n===data.user)return toast('別のユーザー名を入力してください');if(data.friends.includes(n))return toast('追加済みです');data.friends.push(n);$('#friendName').value='';save();toast('リストに追加しました')};
+$('#newGroup').onclick=()=>{if(!needLogin())return;openModal('グループ作成','<div class="field"><label>グループ名</label><input id="gn" maxlength="40"></div><div class="field"><label>説明</label><textarea id="gd" maxlength="300"></textarea></div><button class="primary" id="gs">作成</button>',()=>$('#gs').onclick=()=>{let n=$('#gn').value.trim();if(!n)return toast('名前を入力してください');data.groups.push({id:Date.now(),name:n,desc:$('#gd').value,members:1});save();closeModal()})};
+$('#newEvent').onclick=()=>{if(!needLogin())return;openModal('予定を追加','<div class="field"><label>予定名</label><input id="et"></div><div class="field"><label>日付</label><input id="ed" type="date"></div><div class="field"><label>メモ</label><input id="em"></div><button class="primary" id="es">保存</button>',()=>$('#es').onclick=()=>{let t=$('#et').value.trim(),d=$('#ed').value;if(!t||!d)return toast('予定名と日付を入力してください');data.events.push({title:t,date:d,desc:$('#em').value});save();closeModal()})};
+$('#saveSettings').onclick=()=>{if(!needLogin())return;data.user=$('#displayName').value.trim()||data.user;data.bio=$('#bio').value;save();toast('設定を保存しました')};
+$('#logout').onclick=()=>{data.user=null;save();toast('ログアウトしました')};
+document.addEventListener('click',e=>{let p=e.target.closest('[data-delpost]');if(p){data.posts=data.posts.filter(x=>x.id!==Number(p.dataset.delpost));save();toast('投稿を削除しました')}let f=e.target.closest('[data-delfriend]');if(f){data.friends.splice(Number(f.dataset.delfriend),1);save()}let v=e.target.closest('[data-delevent]');if(v){data.events.splice(Number(v.dataset.delevent),1);save()}});
+$('#resetData').onclick=()=>{if(confirm('このブラウザ内の試作データをすべて初期化しますか？')){data=structuredClone(initial);save();toast('初期化しました')}};
+render();
+</script></body></html>
