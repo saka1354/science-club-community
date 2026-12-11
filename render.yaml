@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: science-club-community-app
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: science-club-community-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+
+databases:
+  - name: science-club-community-db
+    plan: free
+    region: singapore
+    ipAllowList: []
