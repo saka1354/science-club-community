@@ -103,7 +103,7 @@ app.patch('/api/profile',requireAuth,async(req,res)=>{const bio=String(req.body.
 app.get('/api/admin/users',requireAuth,requireAdmin,async(req,res)=>{const r=await pool.query('SELECT id,username,role,created_at FROM users ORDER BY created_at');res.json(r.rows);});
 app.delete('/api/admin/users/:id',requireAuth,requireAdmin,async(req,res)=>{if(String(req.params.id)===String(req.session.user.id))return res.status(400).json({error:'自分自身は削除できません'});await pool.query('DELETE FROM users WHERE id=$1',[req.params.id]);res.json({ok:true});});
 app.use(express.static(path.join(__dirname,'public')));
-app.get('*',(req,res)=>res.sendFile(path.join(__dirname,'public','index.html')));
+app.get(/.*/,(req,res)=>res.sendFile(path.join(__dirname,'public','index.html')));
 app.use((err,req,res,next)=>{console.error(err);res.status(500).json({error:'サーバーエラーが発生しました'});});
 const port=process.env.PORT||10000;
 initDb().then(()=>app.listen(port,'0.0.0.0',()=>console.log('Science Club Community listening on '+port))).catch(e=>{console.error('Database initialization failed',e);process.exit(1);});
